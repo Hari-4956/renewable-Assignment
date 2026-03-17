@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>India Energy Intelligence Portal</title>
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#f4f6fb;
+color:#222;
+}
+
+/* NAVBAR */
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 8%;
+
+background:#0f172a;
+color:white;
+
+}
+
+nav h2{
+letter-spacing:1px;
+}
+
+nav ul{
+
+display:flex;
+list-style:none;
+gap:20px;
+
+}
+
+nav li{
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:70px 8%;
+
+background:linear-gradient(120deg,#1e40af,#0ea5e9);
+color:white;
+
+flex-wrap:wrap;
+
+}
+
+.hero-text{
+
+max-width:500px;
+
+}
+
+.hero h1{
+
+font-size:45px;
+margin-bottom:10px;
+
+}
+
+.hero p{
+
+margin-bottom:20px;
+opacity:0.9;
+
+}
+
+.hero button{
+
+padding:12px 22px;
+border:none;
+border-radius:30px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+
+}
+
+.hero-img{
+
+font-size:120px;
+
+}
+
+/* ANALYTICS */
+
+.analytics{
+
+padding:60px 8%;
+
+}
+
+.analytics h2{
+
+margin-bottom:30px;
+
+}
+
+.stats{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+
+}
+
+.stat-card{
+
+background:white;
+padding:25px;
+border-radius:12px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+text-align:center;
+
+}
+
+.stat-card h3{
+
+font-size:34px;
+color:#2563eb;
+
+}
+
+/* ENERGY SECTION */
+
+.energy{
+
+padding:60px 8%;
+
+background:#ffffff;
+
+}
+
+.energy-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+
+}
+
+.energy-card{
+
+background:#f9fafc;
+padding:25px;
+border-radius:12px;
+
+border-left:5px solid #2563eb;
+
+transition:0.3s;
+
+}
+
+.energy-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+.energy-card h3{
+
+margin-bottom:8px;
+
+}
+
+/* MAP */
+
+.map{
+
+padding:60px 8%;
+
+background:#f4f6fb;
+
+}
+
+.map iframe{
+
+width:100%;
+height:450px;
+
+border:none;
+border-radius:12px;
+
+}
+
+/* FOOTER */
+
+footer{
+
+background:#0f172a;
+color:white;
+text-align:center;
+
+padding:20px;
+
+margin-top:40px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>⚡ EnergyIntel</h2>
+
+<ul>
+
+<li>Home</li>
+<li>Analytics</li>
+<li>Technologies</li>
+<li>Map</li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>India Renewable Energy Intelligence</h1>
+
+<p>
+
+Interactive platform to explore renewable energy technologies, analytics, and major power locations across India.
+
+</p>
+
+<button onclick="scrollMap()">Explore Map</button>
+
+</div>
+
+<div class="hero-img">⚡</div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section class="analytics">
+
+<h2>Energy Analytics</h2>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3 id="s1">0</h3>
+<p>Solar Plants</p>
+</div>
+
+<div class="stat-card">
+<h3 id="s2">0</h3>
+<p>Wind Farms</p>
+</div>
+
+<div class="stat-card">
+<h3 id="s3">0</h3>
+<p>Hydropower Stations</p>
+</div>
+
+<div class="stat-card">
+<h3 id="s4">0</h3>
+<p>Nuclear Plants</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ENERGY TECHNOLOGIES -->
+
+<section class="energy">
+
+<h2>Energy Technologies</h2>
+
+<div class="energy-grid">
+
+<div class="energy-card">
+
+<h3>☀ Solar Energy</h3>
+
+<p>
+
+Solar panels convert sunlight into electricity. India is among the global leaders in solar energy capacity.
+
+</p>
+
+</div>
+
+<div class="energy-card">
+
+<h3>🌬 Wind Energy</h3>
+
+<p>
+
+Wind turbines convert kinetic wind energy into electricity. Tamil Nadu and Gujarat lead wind power generation.
+
+</p>
+
+</div>
+
+<div class="energy-card">
+
+<h3>💧 Hydropower</h3>
+
+<p>
+
+Hydroelectric plants generate electricity using water flow from dams.
+
+</p>
+
+</div>
+
+<div class="energy-card">
+
+<h3>⚛ Nuclear Energy</h3>
+
+<p>
+
+Nuclear reactors generate electricity through controlled nuclear fission.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MAP -->
+
+<section class="map" id="map">
+
+<h2>Energy Plant Locations in India</h2>
+
+<iframe
+
+src="https://maps.google.com/maps?q=renewable%20energy%20plants%20india&z=5&output=embed">
+
+</iframe>
+
+</section>
+
+<footer>
+
+India Renewable Energy Intelligence Portal
+
+</footer>
+
+<script>
+
+/* COUNTER */
+
+function counter(id,max){
+
+let el=document.getElementById(id);
+
+let i=0;
+
+let interval=setInterval(()=>{
+
+i++;
+
+el.innerText=i;
+
+if(i>=max) clearInterval(interval);
+
+},20);
+
+}
+
+counter("s1",120);
+counter("s2",85);
+counter("s3",60);
+counter("s4",22);
+
+/* SCROLL */
+
+function scrollMap(){
+
+document.getElementById("map").scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
